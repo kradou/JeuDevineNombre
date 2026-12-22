@@ -1,62 +1,55 @@
 # 🎯 Devine le nombre
 
 Jeu en console, écrit en Java, dans lequel le joueur doit deviner un nombre secret
-compris entre **1 et 100** grâce à des **indices mathématiques**.
+compris entre 1 et 100 grâce à des indices mathématiques.
 
 ---
 
 ## 📌 Contexte du projet
 
-Ce projet a été réalisé dans le cadre du TP *« Utiliser GitHub pour gérer et suivre un
-projet informatique »* (CN3, 2026). L'objectif du TP est d'utiliser **Git** et **GitHub**
-pour sauvegarder, organiser et suivre l'évolution d'un projet tout au long de son
-développement, à l'aide de commits réguliers.
+Ce projet a été réalisé dans le cadre du TP guidé final du parcours nuérique en autonomie. L'objectif du TP est de savoir utiliser "Git" et "GitHub"
+pour sauvegarder et suivre l'évolution d'un projet tout au long de son développement, à l'aide de commits réguliers.
 
-Le projet choisi est un jeu de devinette : le programme choisit un nombre au hasard et
+Le projet choisi est un jeu dans lequel il faut deviner un nombre : le programme choisit un nombre au hasard et
 aide le joueur à le trouver en lui donnant des indices (pair/impair, multiple de…,
 divisible par…, nombre premier…).
 
 ## 🎯 Objectifs
 
 - Mettre en pratique la gestion de versions avec Git et GitHub (dépôt, commits, push).
-- Développer un programme Java fonctionnel, organisé en plusieurs classes.
-- Utiliser des notions d'arithmétique (divisibilité, nombres premiers, carrés parfaits,
-  diviseurs) pour générer des indices.
-- Gérer correctement les saisies de l'utilisateur (erreurs, valeurs hors limites).
+- Ecrire un programme Java fonctionnel, organisé en classes.
+- Utiliser des notions mathématiques (divisibilité, nombres premiers, carrés parfaits,
+  diviseurs) pour donner des indices.
 
 ## ✅ Fonctionnalités réalisées
 
-- **Tirage aléatoire** d'un nombre secret entre 1 et 100.
-- **Trois niveaux de difficulté** qui limitent le nombre de tentatives :
+- Tirage aléatoire d'un nombre secret entre 1 et 100.
+- Trois niveaux de difficulté qui limitent le nombre de tentatives :
   | Niveau    | Tentatives | Bonus de score |
   |-----------|-----------:|---------------:|
   | Facile    | 15         | ×1             |
   | Normal    | 10         | ×2             |
   | Difficile | 6          | ×3             |
-- **Indice « plus grand / plus petit »** après chaque proposition.
-- **Un nouvel indice mathématique** au début de la partie puis après chaque erreur :
+- Indice « plus grand / plus petit » après chaque proposition.
+- Un nouvel indice mathématique au début de la partie puis après chaque erreur/tour :
   - le nombre est pair ou impair ;
   - il est (ou non) divisible par 3, multiple de 4, multiple de 5, divisible par 7 ;
   - c'est (ou non) un nombre premier ;
   - c'est (ou non) un carré parfait ;
   - son nombre de diviseurs ;
-  - la somme de ses chiffres puis son chiffre des unités (les indices les plus
-    révélateurs sont gardés pour la fin).
-- **Calcul du score** : plus le nombre est trouvé rapidement, plus le score est élevé,
-  avec un bonus selon le niveau.
-- **Saisies sécurisées** : le jeu redemande la valeur si le joueur tape autre chose qu'un
-  nombre ou un nombre hors de l'intervalle.
-- **Rejouer** autant de fois que l'on veut, avec **meilleur score** et nombre de parties
+  - la somme de ses chiffres puis son chiffre des unités (les indices qui aident le plus sont gardés pour la fin).
+- Calcul du score : plus le nombre est trouvé rapidement, plus le score est élevé,
+  avec un multiplicateur en fonction de niveau choisit.
+- S'assurer que les réponses de l'utilisateur soient compris entre 1 et 100.
+- Rejouer autant de fois que l'on veut, avec meilleur score et nombre de parties
   gagnées.
 
 ## 🛠️ Technologies utilisées
 
-- **Langage :** Java (JDK 17 ou plus récent ; testé avec Java 21)
-- **Bibliothèques :** uniquement la bibliothèque standard (`java.util.Scanner`,
+- Langage : Java.
+- Bibliothèques : uniquement la bibliothèque standard (`java.util.Scanner`,
   `java.util.Random`, `java.util.Collections`)
-- **Gestion de versions :** Git et GitHub
-- **Environnement :** n'importe quel IDE Java (IntelliJ IDEA, Eclipse, VS Code) ou un
-  simple terminal
+- Gestion de versions : Git et GitHub
 
 ## 📁 Organisation des fichiers
 
@@ -101,14 +94,10 @@ Bravo ! Tu as trouvé 84 en 3 tentative(s).
 Score : 340 points.
 ```
 
-## 🕓 Étapes du développement (historique des commits)
+## 🕓 Étapes du développement
 
 1. Initialisation du projet : structure, `Main` et README de base
 2. Classe `Jeu` : tirage aléatoire du nombre et propositions du joueur
 3. Système d'indices : pair/impair, multiples, diviseurs, nombre premier…
 4. Niveaux de difficulté, nombre de tentatives limité et score
 5. Validation des saisies, option rejouer et meilleur score
-6. Rédaction complète du README
-
-Une capture d'écran de l'historique des commits est disponible dans
-[`docs/historique-commits.png`](docs/historique-commits.png).
