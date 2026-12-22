@@ -1,5 +1,4 @@
 import java.util.Random;
-import java.util.Scanner;
 
 /**
  * Gère une partie : tirage du nombre secret, propositions du joueur,
@@ -11,13 +10,13 @@ public class Jeu {
     public static final int MAX = 100;
 
     private final int nombreSecret;
-    private final Scanner scanner;
+    private final Saisie saisie;
     private final Difficulte difficulte;
     private final Indices indices;
     private int tentatives;
 
-    public Jeu(Scanner scanner, Difficulte difficulte) {
-        this.scanner = scanner;
+    public Jeu(Saisie saisie, Difficulte difficulte) {
+        this.saisie = saisie;
         this.difficulte = difficulte;
         // Tirage aléatoire d'un nombre entre MIN et MAX inclus
         this.nombreSecret = new Random().nextInt(MAX - MIN + 1) + MIN;
@@ -37,8 +36,8 @@ public class Jeu {
         System.out.println("Premier indice : " + indices.indiceSuivant());
 
         while (tentatives < max) {
-            System.out.print("Tentative " + (tentatives + 1) + "/" + max + " - ta proposition : ");
-            int proposition = scanner.nextInt();
+            int proposition = saisie.lireEntier(
+                    "Tentative " + (tentatives + 1) + "/" + max + " - ta proposition : ", MIN, MAX);
             tentatives++;
 
             if (proposition == nombreSecret) {
