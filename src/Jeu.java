@@ -12,17 +12,20 @@ public class Jeu {
     private final int nombreSecret;
     private final Scanner scanner;
     private int tentatives;
+    private final Indices indices;
 
     public Jeu(Scanner scanner) {
         this.scanner = scanner;
         // Tirage aléatoire d'un nombre entre MIN et MAX inclus
         this.nombreSecret = new Random().nextInt(MAX - MIN + 1) + MIN;
         this.tentatives = 0;
+        this.indices = new Indices(nombreSecret);
     }
 
     /** Lance la partie et s'arrête quand le joueur a trouvé. */
     public void jouer() {
         System.out.println("J'ai choisi un nombre entre " + MIN + " et " + MAX + ". À toi de le deviner !");
+        System.out.println("Premier indice : " + indices.indiceSuivant());
 
         boolean trouve = false;
         while (!trouve) {
@@ -33,10 +36,10 @@ public class Jeu {
             if (proposition == nombreSecret) {
                 trouve = true;
                 System.out.println("Bravo ! Tu as trouvé " + nombreSecret + " en " + tentatives + " tentative(s).");
-            } else if (proposition < nombreSecret) {
-                System.out.println("C'est plus grand.");
             } else {
-                System.out.println("C'est plus petit.");
+                System.out.println(proposition < nombreSecret ? "Raté, c'est plus grand." : "Raté, c'est plus petit.");
+                // Après chaque erreur, on révèle un nouvel indice
+                System.out.println("Nouvel indice : " + indices.indiceSuivant());
             }
         }
     }
